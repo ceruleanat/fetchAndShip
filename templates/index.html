@@ -1,0 +1,119 @@
+<!-- fetch-and-ship/templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fetch &amp; Ship</title>
+    <meta name="description" content="Pack a box for a pet, catch the problems and print the label. A playable demo.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9l9-5 9 5v9l-9 4-9-4z' fill='%23F2795F'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='12' cy='15' rx='2.6' ry='2.1'/%3E%3Ccircle cx='8.3' cy='12.6' r='1.2'/%3E%3Ccircle cx='10.7' cy='10.8' r='1.2'/%3E%3Ccircle cx='13.4' cy='10.8' r='1.2'/%3E%3Ccircle cx='15.7' cy='12.6' r='1.2'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/label.css">
+</head>
+<body>
+    <svg class="shapes" aria-hidden="true">
+        <symbol id="logo" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v9l-9 4-9-4z" fill="#F2795F" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><g fill="#fff"><ellipse cx="12" cy="15" rx="2.6" ry="2.1"/><circle cx="8.3" cy="12.6" r="1.2"/><circle cx="10.7" cy="10.8" r="1.2"/><circle cx="13.4" cy="10.8" r="1.2"/><circle cx="15.7" cy="12.6" r="1.2"/></g></symbol>
+        <g id="muzzle" fill="#3A2440"><circle cx="17" cy="23" r="1.8"/><circle cx="27" cy="23" r="1.8"/><ellipse cx="22" cy="28" rx="2.6" ry="1.9"/></g>
+        <symbol id="face-dog" viewBox="0 0 44 44"><path d="M9 14c-5 1-6 9-4 14 4 0 6-4 6-8zM35 14c5 1 6 9 4 14-4 0-6-4-6-8z" fill="#8A5A3C"/><circle cx="22" cy="23" r="13" fill="#E9B987"/><use href="#muzzle"/></symbol>
+        <symbol id="face-cat" viewBox="0 0 44 44"><path d="M10 20L9 6l10 6zM34 20l1-14-10 6z" fill="#7D7389"/><circle cx="22" cy="24" r="13" fill="#A79DB2"/><use href="#muzzle"/></symbol>
+        <symbol id="face-rabbit" viewBox="0 0 44 44"><ellipse cx="16" cy="11" rx="4" ry="10" fill="#E7D9CC"/><ellipse cx="28" cy="11" rx="4" ry="10" fill="#E7D9CC"/><circle cx="22" cy="27" r="12" fill="#F6ECE2"/><use href="#muzzle"/></symbol>
+        <symbol id="face-dane" viewBox="0 0 44 44"><path d="M12 14L6 3l11 6zM32 14l6-11-11 6z" fill="#4B5563"/><ellipse cx="22" cy="24" rx="11" ry="14" fill="#8D99A8"/><ellipse cx="22" cy="31" rx="6" ry="6" fill="#DCE2E8"/><use href="#muzzle"/></symbol>
+        <symbol id="icon-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></symbol>
+        <symbol id="icon-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="icon-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="icon-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></symbol>
+        <symbol id="icon-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.1"/></symbol>
+        <symbol id="icon-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+        <symbol id="icon-food" viewBox="0 0 24 24"><path d="M4 13h16l-2 7H6zM7 13c0-3 2-5 5-5s5 2 5 5"/></symbol>
+        <symbol id="icon-kit" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-5 0-5-5-2-4s2 4 2 4 0-5 2-4 3 4-2 4"/></symbol>
+        <symbol id="icon-treats" viewBox="0 0 24 24"><path d="M8 10l6 6M6 11a2.5 2.5 0 1 1 1-5 2.5 2.5 0 1 1 4 2l5 5a2.5 2.5 0 1 1 2 4 2.5 2.5 0 1 1-5 1l-5-5a2.5 2.5 0 0 1-2-2z"/></symbol>
+        <symbol id="icon-medicine" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></symbol>
+        <symbol id="icon-replacement" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></symbol>
+        <symbol id="icon-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    </svg>
+    <header class="bar">
+        <h1><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>Fetch &amp; Ship</h1>
+        <nav class="tabs" aria-label="Pages">
+            <button type="button" id="tab-pack">Pack<span class="wide-only"> a box</span></button>
+            <button type="button" id="tab-sheet"><span class="wide-only">Shipping sheet</span><span class="phone-only">Sheet</span></button>
+        </nav>
+    </header>
+    <p class="note">A made-up store. Refreshing starts it over.</p>
+    <p id="say" class="unseen" role="status"></p>
+
+    <main id="screen-find">
+        <section class="card" aria-labelledby="find-title">
+            <h2 id="find-title" class="step" tabindex="-1"><span class="number">1</span>Who is it for?</h2>
+            <form id="lookup-form" class="row">
+                <input id="lookup" aria-label="Customer name or tracking number" placeholder="Name or tracking number" maxlength="60" autocomplete="off">
+                <button id="find" class="go"></button>
+            </form>
+            <p id="find-notice" class="strong" hidden></p>
+            <div id="try" class="row"></div>
+            <ul id="customers"></ul>
+            <div class="actions"><button type="button" id="next" class="go" hidden><svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>Next</button></div>
+        </section>
+    </main>
+
+    <main id="screen-pack" hidden>
+        <section id="who" class="card row" aria-label="Who it is for"></section>
+        <section class="card" aria-labelledby="pack-title">
+            <h2 id="pack-title" class="step" tabindex="-1"><span class="number">2</span>What do they need?</h2>
+            <div id="needs"></div>
+        </section>
+        <section class="card" aria-labelledby="items-title">
+            <h2 id="items-title" class="step"><span class="number">3</span>What goes in the box?</h2>
+            <div id="items"></div>
+            <div class="ticket">
+                <label for="ticket" class="strong">Ticket number</label>
+                <input id="ticket" placeholder="Optional" maxlength="20" autocomplete="off">
+            </div>
+        </section>
+        <section id="check" aria-label="Before it ships" tabindex="-1">
+            <div id="pack-notice" class="message warn" hidden></div>
+            <div id="findings"></div>
+            <div class="actions">
+                <span id="empty" class="soft">Tick something to pack</span>
+                <button type="button" id="ship" class="go"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg>Ship it</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="screen-label" hidden>
+        <section class="card" aria-labelledby="label-title">
+            <h2 id="label-title" class="step" tabindex="-1"><span id="label-number" class="number">4</span><span id="label-text">It’s on its way!</span></h2>
+            <div id="printer" class="printer">
+                <div class="slot" aria-hidden="true"><span class="mouth"></span><span class="lamp"></span></div>
+                <ul id="sent" class="papers"></ul>
+            </div>
+            <div class="actions">
+                <button type="button" id="print" class="go"><svg class="icon" aria-hidden="true"><use href="#icon-print"/></svg><span id="print-text"></span></button>
+                <button type="button" id="again" class="quiet"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg>Pack another box</button>
+                <button type="button" id="back" class="quiet" hidden>Back to the sheet</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="screen-sheet" hidden>
+        <section class="card" aria-labelledby="sheet-title">
+            <div class="row sheet-top">
+                <h2 id="sheet-title" class="step" tabindex="-1">Every box so far</h2>
+                <button type="button" id="download" class="quiet"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download CSV</button>
+            </div>
+            <table id="sheet" role="table" aria-labelledby="sheet-title">
+                <thead role="rowgroup"><tr id="sheet-head" role="row"></tr></thead>
+                <tbody id="rows" role="rowgroup"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <noscript>This demo needs JavaScript turned on.</noscript>
+    <script id="start" type="application/json">{{ view|tojson }}</script>
+    <script type="module" src="/static/sheet.js"></script>
+</body>
+</html>

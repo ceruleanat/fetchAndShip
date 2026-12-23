@@ -1,0 +1,37 @@
+/* fetch-and-ship/static/label.css */
+/* A label is 20em by 30em, so its font size alone fits it to the screen, a phone or a 4 by 6 inch page. */
+.printer { max-width: 390px; margin: 6px auto 0; font-size: 16px; }
+.printer.wide { max-width: 730px; }
+.slot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 22px 9px; border-radius: 20px 20px 10px 10px; background: var(--plum); box-shadow: inset 0 -9px 0 #2e1434; }
+.mouth { width: 50%; height: 7px; border-radius: 9px; background: #1b0a20; }
+.lamp { width: 12px; height: 12px; border-radius: 50%; background: #7fe0ae; }
+.papers { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: -6px; }
+.paper { overflow: hidden; }
+.label { display: flex; flex-direction: column; width: 20em; height: 30em; padding: 1.4em 1.25em 1.1em; border: 2px solid var(--ink); border-top: 0; background: #fff; color: #1e1022; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.band { display: flex; align-items: center; justify-content: space-between; padding-bottom: .5em; border-bottom: 3px solid; font: 600 1.19em/1.45 var(--round); }
+.to { padding: .57em 0; font: 600 1.31em/1.25 var(--round); overflow-wrap: anywhere; }
+.contents { padding-bottom: .7em; font-size: .875em; }
+.bars { flex: 0 1 7.5em; min-height: 2.5em; margin-top: auto; background: repeating-linear-gradient(90deg, #1e1022 0 3px, #fff 3px 5px, #1e1022 5px 6px, #fff 6px 10px, #1e1022 10px 14px, #fff 14px 16px); }
+.label .tracking { text-align: center; }
+.void { margin-top: .7em; padding: .4em; background: #1e1022; color: #fff; font-size: .875em; font-weight: 700; text-align: center; }
+
+.sliding { animation: slide 450ms cubic-bezier(.23, 1, .32, 1); }
+@keyframes slide { from { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { .sliding { animation: none; } }
+
+@media (max-width: 700px) {
+    #screen-label .card { padding: 18px 10px; }
+    #screen-label .step { padding-left: 6px; }
+    .printer { font-size: 14.5px; }
+    .papers { gap: 12px; }
+}
+
+@page label { size: 4in 6in; margin: 0; }
+@media print {
+    body:has(#screen-label:not([hidden])) { padding: 0; background: #fff; }
+    body:has(#screen-label:not([hidden])) > :not(#screen-label),
+    #screen-label .step, #screen-label .actions, #screen-label .slot { display: none !important; }
+    #screen-label, #screen-label .card, .printer, .papers, .paper { display: block; max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
+    .label { page: label; width: 4in; height: 6in; border: 0; font-size: .2in; animation: none; }
+    .paper:not(:last-child) { break-after: page; }
+}
